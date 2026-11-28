@@ -1,0 +1,40 @@
+alias .. = "cd .."
+alias ... = "cd ../.."
+function C_test {
+  ctest --test-dir build --output-on-failure
+}
+
+function build {
+  cmake --build build
+}
+
+alias current-day = "date +%Y-%m-%d"
+alias current-time = "date +%H:%M:%S"
+function gco {
+  git checkout
+}
+
+alias gs = "git status"
+alias la = "eza -la --icons --group-directories-first"
+alias lock-until-reboot = "sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target"
+alias lt = "eza --tree --level=2 --icons"
+function reload {
+  loom tap export --shell=zsh --out $HOME/.loom/ && source $HOME/.loom/shortcuts.zsh.sh
+}
+
+alias reload-zsh = "source ~/.zshrc"
+alias snap = "sudo btrfs subvolume snapshot / /.snapshots/backup-$(date +%Y%m%d)"
+alias snap-delete = "sudo btrfs subvolume delete"
+alias snap-list = "sudo btrfs subvolume list /.snapshots"
+alias tap = "loom tap "
+alias unlock-from-sleep = "sudo systemctl unmask sleep.target suspend.target hibernate.target hybrid-sleep.target"
+alias update = "snap && sudo pacman -Syu"
+function vi {
+  nvim
+}
+
+bind <F5><t> C_test
+bind <F5><b> build
+bind <C-x><C-c> gco
+bind <F5> reload
+bind <TAB><e> vi

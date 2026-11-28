@@ -133,17 +133,6 @@ function fgrep() {
     fi
 }
 
-# Command history
-function fh() {
-    local cmd=$(history | tail -100 | fzf \
-        --prompt="⚡ Run command: " \
-        --height=40% \
-        --border)
-    if [ -n "$cmd" ]; then
-        eval "$(echo "$cmd" | sed 's/^[0-9 ]*//')"
-    fi
-}
-
 # Kill process
 function fk() {
     local pid=$(ps -ef | fzf \
@@ -294,9 +283,6 @@ EOF
 alias help="fzf-help"
 alias ls='eza --icons --group-directories-first'
 
-export LOOM_ENV=sandbox
-# export LOOM_LICENSE="LOOM--3D19194D-EB9A-4A80-9587-A20C517D5482"
-
 # Go path
 export PATH=$PATH:$HOME/go/bin
 
@@ -316,6 +302,8 @@ eval "$(zoxide init zsh)"
 
 # Loom shortcuts — managed by 'loom init'
 source /home/taha/.loom/shortcuts.zsh.sh
+# Load fzf keybindings (Ctrl+R for history, Ctrl+T for files, Alt+C for dirs)
+source /usr/share/fzf/key-bindings.zsh
 eval "$(starship init zsh)"
 
 # zsh-syntax-highlighting (must be at the end)

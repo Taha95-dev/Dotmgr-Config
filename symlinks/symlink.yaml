@@ -19,6 +19,11 @@ links:
     type: "file"
     action: "copy"
 
+  - source: "config.tap"
+    target: "~/.loom/config.tap"
+    type: "file"
+    action: "copy"
+
   # --- Dwl ---
 #  - source: "wms/dwl/config.def.h"
 #    target: "~/dwl/config.h"
