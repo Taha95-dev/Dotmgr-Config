@@ -291,7 +291,6 @@ export TERMINAL=alacritty
 export TERMCMD=alacritty
 
 export LOOM_ENV=sandbox
-export LOOM_LICENSE=LOOM--3D19194D-EB9A-4A80-9587-A20C517D5482
 
 export PATH="$PATH:~/go/bin:$HOME/.local/bin"
 export PATH=/usr/local/bin:$PATH
