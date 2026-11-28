@@ -2,14 +2,14 @@
 
 My personal Arch Linux environment, managed entirely by [dotmgr](https://github.com/Taha95-dev/Dotmgr). 
 
-This repo contains my Neovim configuration, custom `dwl` themes, Waybar styling, Zsh setup, and system bootstrapping scripts.
+This repo contains my Neovim configuration, custom `dwl/sway` themes, Waybar styling, Zsh setup, and system bootstrapping scripts.
 
 ![](preview.png)
 
 ## 🚀 What's Inside
 
 - **`symlinks/`**: Core configurations (Neovim, Alacritty, GTK, Zsh).
-- **`themes/`**: Fully modular themes for `dwl`, Waybar, Wofi, and Fastfetch. Includes `moss`, `ember`, `dark`, and `green`.
+- **`themes/`**: Fully modular themes for `dwl/sway`, Waybar, Wofi, and Fastfetch. Includes `moss`, `ember`, `dark`, and `green`.
 - **`deps/`**: System packages automatically installed via `pacman`.
 - **`commands/`**: Bootstrapping scripts (Git config, Yay installation, Neovim LSP sync).
 
@@ -30,9 +30,7 @@ If you are on a fresh Arch Linux install and want to replicate this exact setup:
     git clone https://github.com/Taha95-dev/Dotmgr-Config.git ~/.config/dotmgr
     cd ~/.config/dotmgr
 
-    Deploy:
-    bash
-
+# deploy:
     # 1. Install all system packages
     dotmgr deps
 
@@ -40,6 +38,7 @@ If you are on a fresh Arch Linux install and want to replicate this exact setup:
     dotmgr link
 
     # 3. Run the custom setup script (Git config, LSP setup, etc.)
+    # make sure to have already set in the git user and email since the deps installs everything for it
     dotmgr run
 ```
 🎨 Theme Switcher
@@ -51,7 +50,7 @@ dotmgr theme
 ```
 ⌨️ Key Components
 
-    WM: dwl (Wayland)
+    WM: dwl/sway (Wayland)
 
     Terminal: Alacritty
 

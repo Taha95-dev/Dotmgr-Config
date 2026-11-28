@@ -1,0 +1,28 @@
+format = """
+$os$directory$git_branch$git_status$cmd_duration
+$character"""
+
+
+[os]
+disabled = false
+style = "bold white"
+format = "$symbol "
+
+[cmd_duration]
+min_time = 500          # Show duration for commands taking longer than 500ms (default is 2000)
+format = "[$duration]($style)"
+style = "bold white"
+
+[os.symbols]
+Arch = "\uf303 "
+
+[directory]
+style = "bold cyan"
+truncation_length = 3
+
+[character]
+success_symbol = "[\u276F](bold green)"
+error_symbol = "[\u276F](bold red)"
+
+[nodejs]
+disabled = true

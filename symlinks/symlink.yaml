@@ -13,6 +13,12 @@ links:
     type: "dir"
     action: "copy"
 
+  # --- Starship ---
+  - source: "starship.toml"
+    target: "~/.config/starship.toml"
+    type: "file"
+    action: "copy"
+
   # --- Alacritty ---
   - source: "alacritty/alacritty.toml"
     target: "~/.config/alacritty/alacritty.toml"
