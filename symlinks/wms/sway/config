@@ -37,7 +37,7 @@ client.unfocused        $border_in   $bg          $fg_muted  $border_in   $borde
 client.urgent           $urgent      $urgent      $bg        $urgent      $urgent
 
 ### Output & Input
-output * bg ~/.config/sway/wallpaper.png fill
+output * bg ~/.config/sway/wallpapers/wallpaper.png fill
 
 input type:keyboard {
     xkb_layout "gb"
@@ -148,7 +148,7 @@ mode $mode_screenshot {
     bindsym Return mode "default"
     bindsym Escape mode "default"
 }
-bindsym Print mode $mode_screenshot
+bindsym $mod+Shift+s mode $mode_screenshot
 
 ### Media, Volume & Brightness
 bindsym --locked XF86AudioMute exec pactl set-sink-mute \@DEFAULT_SINK@ toggle
