@@ -19,28 +19,29 @@ style = "Bold"
 family = "JetBrains Nerd Mono"
 style = "Italic"
 
-[colors]
-primary = { background = "#161616", foreground = "#E6DDD5" }
+[colors.primary]
+background = "#151A1C"
+foreground = "#D3C6AA"
 
 [colors.normal]
-black   = "#161616"  # Root color
-red     = "#505257"  # Focus color
-green   = "#7A8C74"  # Muted sage
-yellow  = "#A38D73"  # Muted sand
-blue    = "#71828C"  # Muted slate
-magenta = "#8C7B89"  # Muted plum
-cyan    = "#718C88"  # Muted teal
-white   = "#9AA0A6"  # Urgent color (light grey)
+black   = "#2E383C"
+red     = "#E67E80"
+green   = "#A7C080"
+yellow  = "#DBBC7F"
+blue    = "#7FBBB3"
+magenta = "#D699B6"
+cyan    = "#83C092"
+white   = "#D3C6AA"
 
 [colors.bright]
-black   = "#2D2E30"  # Border color
-red     = "#9AA0A6"  # Urgent color
-green   = "#92A68C"  # Bright sage
-yellow  = "#BFA687"  # Bright sand
-blue    = "#8BA0AC"  # Bright slate
-magenta = "#A895A5"  # Bright plum
-cyan    = "#8BA8A4"  # Bright teal
-white   = "#E6DDD5"  # Clean white
+black   = "#4B565C"
+red     = "#E67E80"
+green   = "#A7C080"
+yellow  = "#DBBC7F"
+blue    = "#7FBBB3"
+magenta = "#D699B6"
+cyan    = "#83C092"
+white   = "#D3C6AA"
 
 [cursor]
 style = { shape = "Underline", blinking = "On" }
@@ -55,3 +56,4 @@ args = ["-c", "exec zsh; source ~/.zshrc"]
 
 [env]
 TERM = "xterm-256color"
+
