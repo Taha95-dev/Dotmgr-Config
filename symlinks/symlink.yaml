@@ -5,7 +5,7 @@ links:
   - source: "zsh/.zshrc"
     target: "~/.zshrc"
     type: "file"
-    action: "symlink"
+    action: "copy"
 
   # --- Neovim (Using COPY for safety) ---
   - source: "nvim"

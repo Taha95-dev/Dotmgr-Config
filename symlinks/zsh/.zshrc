@@ -290,7 +290,9 @@ export PATH=$PATH:$HOME/go/bin
 export TERMINAL=alacritty
 export TERMCMD=alacritty
 
-export LOOM_ENV=sandbox
+
+# only enable this if you have the sandbox key (which you don't)
+# export LOOM_ENV=sandbox
 
 export PATH="$PATH:~/go/bin:$HOME/.local/bin"
 export PATH=/usr/local/bin:$PATH
