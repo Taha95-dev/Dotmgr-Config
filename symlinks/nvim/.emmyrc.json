@@ -1,0 +1,8 @@
+{
+  "runtime": { "version": "LuaJIT" },
+  "diagnostics": { "globals": ["vim"] },
+  "workspace": {
+    "ignoreDir": [".git", "node_modules", "lazy", "pack"],
+    "useGitIgnore": true
+  }
+}

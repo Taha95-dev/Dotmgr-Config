@@ -5,8 +5,8 @@ return {
     "williamboman/mason-lspconfig.nvim",
     "hrsh7th/cmp-nvim-lsp",
   },
-  -- only load this plugin when one of these filetypes opens
-  ft = { "c", "cpp", "ts", "tsx", "js", "jsx", "html", "css", "json", "go", "lua", "cmake", "python"},
+  -- 1. Added "scss" and "sass" so the plugin loads when you open them
+  ft = { "c", "cpp", "ts", "tsx", "js", "jsx", "html", "css", "scss", "sass", "json", "go", "lua", "cmake", "python" },
   config = function()
     require("mason").setup()
     require("mason-lspconfig").setup({
@@ -15,6 +15,7 @@ return {
         "vtsls",
         "html",
         "cssls",
+        "somesass_ls", -- 2. Auto-install Some Sass LSP via Mason
         "gopls",
         "neocmake",
         "pyright",
@@ -63,8 +64,6 @@ return {
     -- === cmake ===
     vim.lsp.config("neocmakelsp", {
       capabilities = capabilities,
-      -- neocmakelsp is already lightweight, but we can make sure it doesn't
-      -- index the whole disk by just letting it use defaults.
     })
 
     -- === typescript / javascript (vtsls) ===
@@ -72,7 +71,6 @@ return {
       capabilities = capabilities,
       settings = {
         typescript = {
-          -- cap tsserver memory; without this it can grow unbounded
           tsserver = { maxtsservermemory = 1024 },
         },
         javascript = {
@@ -81,17 +79,18 @@ return {
       },
     })
 
+    -- === go ===
     vim.lsp.config("gopls", {
-        capabilities = capabilities,
-        settings = {
-            gopls = {
-                analyses = {
-                    unusedparams = true,
-                },
-                staticcheck = true,
-                gofumpt = true,
-            },
+      capabilities = capabilities,
+      settings = {
+        gopls = {
+          analyses = {
+            unusedparams = true,
+          },
+          staticcheck = true,
+          gofumpt = true,
         },
+      },
     })
 
     -- === lua ===
@@ -104,11 +103,9 @@ return {
             globals = { "vim" },
           },
           workspace = {
-            -- This is the important part: stop it from loading everything upfront
-            preloadFileSize = 1000, -- skip files larger than 1MB
-            maxPreload = 1000,      -- only preload 1000 files max
+            preloadFileSize = 1000,
+            maxPreload = 1000,
             checkThirdParty = false,
-            -- Keep this so it can still find your Neovim API, but it won't be eager
             library = vim.api.nvim_get_runtime_file("", true),
           },
           telemetry = { enable = false },
@@ -116,10 +113,37 @@ return {
       },
     })
 
-    vim.lsp.config("html",    { capabilities = capabilities })
-    vim.lsp.config("cssls",   { capabilities = capabilities })
+    -- === web (html / css / sass / scss) ===
+    vim.lsp.config("html", { capabilities = capabilities })
 
-    vim.lsp.enable({ "clangd", "vtsls", "html", "cssls", "gopls", "neocmakelsp", "pyright" })
+    -- 3. Restrict cssls strictly to .css so it doesn't clash with somesass_ls
+    vim.lsp.config("cssls", {
+      capabilities = capabilities,
+      filetypes = { "css" },
+    })
+
+    -- 4. Configure somesass_ls for .scss and .sass
+    vim.lsp.config("somesass_ls", {
+      capabilities = capabilities,
+      filetypes = { "scss", "sass" },
+      settings = {
+        somesass = {
+          suggestAllFromOpenDocument = true,
+        },
+      },
+    })
+
+    -- 5. Enable somesass_ls alongside your other servers
+    vim.lsp.enable({
+      "clangd",
+      "vtsls",
+      "html",
+      "cssls",
+      "somesass_ls",
+      "gopls",
+      "neocmakelsp",
+      "pyright",
+    })
 
     -- better diagnostics display
     vim.diagnostic.config({
@@ -129,17 +153,16 @@ return {
       },
       signs = {
         text = {
-          [vim.diagnostic.severity.ERROR] = "  ", -- Removed trailing space
-          [vim.diagnostic.severity.WARN] = "  ",  -- Removed trailing space
-          [vim.diagnostic.severity.INFO] = "  ",  -- Removed trailing space
-          [vim.diagnostic.severity.HINT] = "  ",  -- Removed trailing space
+          [vim.diagnostic.severity.ERROR] = "  ",
+          [vim.diagnostic.severity.WARN] = "  ",
+          [vim.diagnostic.severity.INFO] = "  ",
+          [vim.diagnostic.severity.HINT] = "  ",
         },
       },
       underline = true,
       update_in_insert = false,
       severity_sort = true,
     })
-
 
     -- lsp keymaps
     vim.api.nvim_create_autocmd("LspAttach", {
@@ -150,13 +173,11 @@ return {
         vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts)
         vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
         vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
-        -- Previous diagnostic
         vim.keymap.set("n", "[d", function() vim.diagnostic.jump({ count = -1, float = true }) end, opts)
-
-        -- Next diagnostic
         vim.keymap.set("n", "]d", function() vim.diagnostic.jump({ count = 1, float = true }) end, opts)
         vim.keymap.set("n", "<leader>E", vim.diagnostic.open_float, opts)
       end,
     })
   end,
 }
+
