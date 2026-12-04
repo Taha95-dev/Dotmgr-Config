@@ -1,0 +1,58 @@
+[window]
+padding = { x = 12, y = 12 }
+opacity = 0.85
+decorations = "None"
+
+[font]
+size = 9
+
+[font.normal]
+family = "JetBrains Nerd Mono"
+style = "Regular"
+
+[font.bold]
+family = "JetBrains Nerd Mono"
+style = "Bold"
+
+[font.italic]
+family = "JetBrains Nerd Mono"
+style = "Italic"
+
+[colors.primary]
+background = "#1C242E"
+foreground = "#DDE7EE"
+
+[colors.normal]
+black   = "#2B3644"
+red     = "#D47A84"
+green   = "#8CA8A2"
+yellow  = "#D8C39E"
+blue    = "#7FA3B8"
+magenta = "#B594B6"
+cyan    = "#8BB2B8"
+white   = "#C8CDD2"
+
+[colors.bright]
+black   = "#4A5A68"
+red     = "#E08D96"
+green   = "#9FBAB4"
+yellow  = "#E2D0B0"
+blue    = "#95B7CC"
+magenta = "#C7A8C8"
+cyan    = "#A1C6CC"
+white   = "#DDE7EE"
+
+[cursor]
+style = { shape = "Underline", blinking = "On" }
+blink_interval = 500
+
+[selection]
+semantic_escape_chars = ",│`|:\"' ()[]{}<>\t"
+
+[terminal.shell]
+program = "/bin/zsh"
+args = ["-c", "exec zsh; source ~/.zshrc"]
+
+[env]
+TERM = "xterm-256color"
+

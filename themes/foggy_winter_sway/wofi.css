@@ -1,0 +1,60 @@
+/* Foggy Winter theme for wofi */
+#window {
+    /* #1C242E (Midnight Shadow) converted to rgb is 28, 36, 46 */
+    background-color: rgba(28, 36, 46, 0.85);
+    border-radius: 12px;
+    border: 2px solid #8C96A0; /* Slate Fog border */
+}
+
+#input {
+    background-color: #2B3644; /* Deep winter slate */
+    color: #DDE7EE; /* Cloudy Mist */
+    border: 1px solid #4A5A68; /* Distant Pine */
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 8px;
+}
+
+#input:focus {
+    border-color: #C8CDD2; /* Hazy Silver */
+}
+
+#entry {
+    color: #DDE7EE; /* Cloudy Mist */
+    padding: 6px 12px;
+}
+
+#entry:selected {
+    background-color: #C8CDD2; /* Hazy Silver */
+    color: #1C242E; /* Midnight Shadow for contrast */
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+#entry image {
+    margin-right: 8px;
+}
+
+#text {
+    color: #DDE7EE; /* Cloudy Mist */
+}
+
+#text:selected {
+    color: #1C242E; /* Midnight Shadow */
+    font-weight: bold;
+}
+
+#scrollbar {
+    background-color: #1C242E; /* Midnight Shadow */
+    border-radius: 4px;
+}
+
+#scrollbar slider {
+    background-color: #4A5A68; /* Distant Pine */
+    border-radius: 4px;
+}
+
+#scrollbar slider:selected {
+    background-color: #8C96A0; /* Slate Fog */
+}
+

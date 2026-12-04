@@ -1,0 +1,102 @@
+/* Foggy Winter theme for Waybar */
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrains Nerd Mono", "Font Awesome 6 Free";
+    font-size: 13px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: rgba(28, 36, 46, 0.85); /* Midnight Shadow with transparency */
+    color: #DDE7EE; /* Cloudy Mist text */
+    transition-property: background-color;
+    transition-duration: .5s;
+}
+
+/* --- TASKBAR (Right) --- */
+#taskbar button {
+    padding: 0 8px;
+    color: #8C96A0; /* Slate Fog */
+    transition: all 0.2s ease;
+}
+
+#taskbar button:hover {
+    color: #DDE7EE; /* Cloudy Mist */
+    background: rgba(200, 205, 210, 0.2); /* Soft Hazy Silver hover */
+    border-radius: 4px;
+}
+
+#taskbar button.active {
+    color: #1C242E; /* Midnight Shadow */
+    background: #C8CDD2; /* Hazy Silver for active */
+    border-radius: 4px;
+}
+
+/* --- GENERAL MODULE STYLING (Left & Right) --- */
+#clock,
+#battery,
+#cpu,
+#memory,
+#disk,
+#network,
+#pulseaudio,
+#tray,
+#mode {
+    padding: 0 12px;
+    margin: 4px 2px;
+    border-radius: 4px;
+    background-color: transparent;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* --- HOVER EFFECTS --- */
+#cpu:hover,
+#memory:hover,
+#disk:hover,
+#clock:hover {
+    background-color: rgba(200, 205, 210, 0.15); /* Faint misty glow */
+    color: #ffffff;
+}
+
+/* --- LEFT SIDE (Network, Volume, Battery) --- */
+#network,
+#pulseaudio,
+#battery {
+    color: #B4C6D4; /* Pale winter ice/slate */
+}
+
+#network:hover,
+#pulseaudio:hover,
+#battery:hover {
+    color: #ffffff;
+    background-color: rgba(200, 205, 210, 0.2);
+}
+
+/* --- CLOCK (Center focal point) --- */
+#clock {
+    font-weight: bold;
+    color: #DDE7EE; /* Cloudy Mist */
+    letter-spacing: 1px;
+}
+
+/* --- WARNINGS & STATES --- */
+#battery.warning {
+    color: #D8C39E; /* Frosted muted amber */
+}
+
+#battery.critical {
+    color: #D47A84; /* Muted winter berry red */
+}
+
+#network.disconnected {
+    color: #D47A84;
+}
+
+@keyframes blink {
+    to {
+        background-color: #D47A84;
+        color: #1C242E;
+    }
+}
+
